@@ -65,9 +65,12 @@ impl fmt::Debug for PeerId {
 }
 
 /// Trust level assigned to a peer by the local node.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, Default,
+)]
 pub enum TrustLevel {
     /// Newly discovered, no interaction yet.
+    #[default]
     Unknown = 0,
     /// Exchanged announcements, signature verified.
     Seen = 1,
@@ -77,12 +80,6 @@ pub enum TrustLevel {
     Trusted = 3,
     /// Explicitly blocked; all traffic dropped.
     Blocked = 255,
-}
-
-impl Default for TrustLevel {
-    fn default() -> Self {
-        Self::Unknown
-    }
 }
 
 /// Platform identifier for the peer's operating system.
@@ -116,12 +113,11 @@ impl Platform {
         #[cfg(target_os = "linux")]
         {
             // Check if we're on a Raspberry Pi
-            if std::path::Path::new("/proc/device-tree/model").exists() {
-                if let Ok(model) = std::fs::read_to_string("/proc/device-tree/model") {
-                    if model.contains("Raspberry Pi") {
-                        return Self::RaspberryPi;
-                    }
-                }
+            if std::path::Path::new("/proc/device-tree/model").exists()
+                && let Ok(model) = std::fs::read_to_string("/proc/device-tree/model")
+                && model.contains("Raspberry Pi")
+            {
+                return Self::RaspberryPi;
             }
             Self::Linux
         }

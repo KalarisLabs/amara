@@ -35,7 +35,6 @@ blake3 = "1"
 chacha20poly1305 = "0.10"
 hkdf = "0.12"
 sha2 = "0.10"
-snow = "0.9"
 
 # Random
 rand = "0.8"
@@ -43,7 +42,6 @@ rand_chacha = "0.3"
 
 # Utilities
 uuid = { version = "1", features = ["v4", "serde"] }
-bytes = "1"
 thiserror = "2"
 anyhow = "1"
 tracing = "0.1"
@@ -57,29 +55,21 @@ base64 = "0.22"
 hex = "0.4"
 toml = "0.8"
 dirs = "6"
-crossterm = "0.28"
-ratatui = "0.29"
 clap = { version = "4", features = ["derive"] }
 
 # BLE (behind feature flag)
-btleplug = "0.11"
 
 # HTTP (for local API and model backends)
 axum = { version = "0.8", features = ["ws"] }
-reqwest = { version = "0.12", features = ["json"] }
-tower = "0.5"
 futures-util = "0.3"
 tower-http = { version = "0.6", features = ["cors", "trace"] }
-tokio-tungstenite = "0.24"
 socket2 = { version = "0.6", features = ["all"] }
 
 # Storage
-redb = "2"
 
 # Testing
 tempfile = "3"
 proptest = "1"
-criterion = { version = "0.5", features = ["html_reports"] }
 
 # Workspace crates
 amara-core = { path = "crates/amara-core" }

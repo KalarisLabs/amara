@@ -19,7 +19,6 @@ amara-mesh = { workspace = true }
 amara-transport = { workspace = true }
 amara-runtime = { workspace = true }
 tokio = { workspace = true }
-tracing = { workspace = true }
 serde_json = { workspace = true }
 dirs = { workspace = true }
 

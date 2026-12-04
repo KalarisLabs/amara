@@ -11,9 +11,7 @@ amara-core = { workspace = true }
 amara-crypto = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
-bytes = { workspace = true }
 thiserror = { workspace = true }
-tracing = { workspace = true }
 crc = { workspace = true }
 lz4_flex = { workspace = true }
 blake3 = { workspace = true }

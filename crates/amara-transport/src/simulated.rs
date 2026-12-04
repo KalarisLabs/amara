@@ -33,6 +33,12 @@ pub struct SimulatorHub {
     topology: Arc<Mutex<HashMap<(PeerId, PeerId), LinkConfig>>>,
 }
 
+impl Default for SimulatorHub {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl SimulatorHub {
     pub fn new() -> Self {
         Self {
@@ -86,10 +92,10 @@ impl SimulatorHub {
         let nodes = self.nodes.lock().await.clone();
 
         for ((src, dst), config) in topology {
-            if src == from {
-                if let Some(tx) = nodes.get(&dst) {
-                    Self::deliver(tx.clone(), from, data.clone(), config).await;
-                }
+            if src == from
+                && let Some(tx) = nodes.get(&dst)
+            {
+                Self::deliver(tx.clone(), from, data.clone(), config).await;
             }
         }
     }

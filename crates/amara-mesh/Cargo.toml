@@ -12,8 +12,8 @@ amara-protocol = { workspace = true }
 amara-crypto = { workspace = true }
 amara-transport = { workspace = true }
 tokio = { workspace = true }
-tracing = { workspace = true }
 thiserror = { workspace = true }
+tracing = { workspace = true }
 lru = { workspace = true }
 dashmap = { workspace = true }
 rand = { workspace = true }

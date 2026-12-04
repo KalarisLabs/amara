@@ -84,7 +84,7 @@ pub fn fragment_message(
         }]);
     }
 
-    let fragment_count = (data.len() + max_fragment_payload - 1) / max_fragment_payload;
+    let fragment_count = data.len().div_ceil(max_fragment_payload);
     if fragment_count > MAX_FRAGMENTS as usize {
         return Err(AmaraError::PacketTooLarge {
             size: data.len(),
